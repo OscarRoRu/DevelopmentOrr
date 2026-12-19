@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <script type="importmap">
+        {
+            "imports": {
+                "react": "https://esm.sh/react@latest?dev",
+                "react-dom/client": "https://esm.sh/react-dom@latest/client?dev",
+                "react/jsx-runtime": "https://esm.sh/react@latest/jsx-runtime?dev"
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/@babel/standalone@latest/babel.min.js"></script>
+</head>
+<body>
+    <div id="app"></div>
+    <!--script type='text/javascript'>
+        // Select the div element with 'app' id
+        const app = document.getElementById('app');
+
+        // Create a new H1 element
+        const header = document.createElement('h1');
+
+        // Create a new text node for the H1 element
+        const text = 'Develop. Preview. Ship.';
+        const headerContent = document.createTextNode(text);
+
+        // Append the text to the H1 element
+        header.appendChild(headerContent);
+
+        // Place the H1 element inside the div
+        app.appendChild(header);
+    </script-->
+    <script type="text/babel" data-type="module" data-presets="react">
+        import React from 'react';
+        import { createRoot } from 'react-dom/client';
+
+        const domNone = document.getElementById('app');
+
+        function Header() {
+            return <h1>Develop1. Preview1. Ship1.</h1>;
+        }
+
+        function HomePage() {
+            return (
+                <div><Header /></div>
+            );
+        }
+
+        const root = createRoot(domNone);
+        root.render(<HomePage />);
+    </script>
+</body>
+</html>
